@@ -1,0 +1,24 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets
+.streamlit/secrets.toml
+.env
+.env.*
+
+# Generated files
+*.csv
+
+# Backups and temporary files
+app_backup.py
+
+# OS files
+.DS_Store
+Thumbs.db
