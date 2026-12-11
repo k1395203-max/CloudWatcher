@@ -156,19 +156,12 @@ Never commit API keys, `.streamlit/secrets.toml`, `.env` files, or local virtual
 ### Main Dashboard
 ![CloudWatcher Dashboard](screenshots/dashboard.png)
 
-## Dashboard Preview
-
-### Main Dashboard
-![CloudWatcher Dashboard](screenshots/dashboard.png)
-
 ### Algorithm Comparison
 ![Algorithm Comparison](screenshots/algorithm-comparison.png)
 
 ### AI-Assisted Investigation
 ![Investigation Explanation](screenshots/investigation.png)
 
-### Algorithm Comparison
-![Algorithm Comparison](screenshots/algorithm-comparison.png)
+**Live Demo:** https://cloudwatcher-ai.streamlit.app/
 
-### AI-Assisted Investigation
-![Investigation Explanation](screenshots/investigation.png)
+**Source Code:** https://github.com/k1395203-max/CloudWatcher
