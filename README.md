@@ -151,3 +151,13 @@ Evaluation scores apply to the controlled, labelled demo data. They should not b
 ## Security
 
 Never commit API keys, `.streamlit/secrets.toml`, `.env` files, or local virtual environments. Use the hosting provider's secret-management feature if the application is deployed.
+## Dashboard Preview
+
+### Main Dashboard
+![CloudWatcher Dashboard](screenshots/dashboard.png)
+
+### Algorithm Comparison
+![Algorithm Comparison](screenshots/algorithm-comparison.png)
+
+### AI-Assisted Investigation
+![Investigation Explanation](screenshots/investigation.png)
