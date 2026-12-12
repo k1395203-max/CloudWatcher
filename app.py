@@ -1,5 +1,13 @@
 import os
+import logging
 from datetime import datetime, timedelta, timezone
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+)
+
+logger = logging.getLogger("cloudwatcher")
 
 import numpy as np
 import pandas as pd
@@ -34,7 +42,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-
+logger.info("CloudWatcher application started")
 st.title("☁️ CloudWatcher")
 st.caption("Cloud telemetry • Anomaly detection • AI-assisted investigation")
 st.info(
@@ -52,7 +60,7 @@ def get_secret(name, default=None):
         value = st.secrets.get(name, default)
         if value:
             return value
-    except Exception:
+    except Exception:  # nosec B110
         pass
     return os.getenv(name, default)
 
@@ -138,7 +146,7 @@ def moto_cloudwatch_data():
             "cloudwatch",
             region_name=region,
             aws_access_key_id="testing",
-            aws_secret_access_key="testing",
+           aws_secret_access_key="testing",  # nosec B106
         )
 
         metric_data = []
@@ -499,7 +507,7 @@ if "actual_anomaly" in analysed.columns:
                     "Precision": "{:.2f}", "Recall": "{:.2f}", "F1 score": "{:.2f}"
                 }),
                 hide_index=True,
-                use_container_width=True,
+                width="stretch",
             )
         with comp_right:
             comparison_long = comparison.melt(
@@ -521,7 +529,7 @@ if "actual_anomaly" in analysed.columns:
                 legend_title_text="",
                 margin=dict(l=10, r=10, t=50, b=10),
             )
-            st.plotly_chart(comparison_fig, use_container_width=True)
+            st.plotly_chart(comparison_fig, width="stretch")
 
 
 # -----------------------------------------------------------------------------

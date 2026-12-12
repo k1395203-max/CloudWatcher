@@ -25,4 +25,4 @@ app_backup.py
 .DS_Store
 Thumbs.db
 desktop.ini
-
+.env
