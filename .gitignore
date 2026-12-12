@@ -1,18 +1,19 @@
 
-# Environment and secrets
-.env
-.env.*
-!.env.example
-.streamlit/secrets.toml
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
 
-# Python virtual environment
+# Virtual environments
 .venv/
 venv/
 
-# Python generated files
-__pycache__/
-*.py[cod]
-.pytest_cache/
+# Secrets
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
 
 # Generated files
 *.csv
@@ -24,3 +25,4 @@ app_backup.py
 .DS_Store
 Thumbs.db
 desktop.ini
+

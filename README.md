@@ -151,3 +151,19 @@ Evaluation scores apply to the controlled, labelled demo data. They should not b
 ## Security
 
 Never commit API keys, `.streamlit/secrets.toml`, `.env` files, or local virtual environments. Use the hosting provider's secret-management feature if the application is deployed.
+
+## Dashboard Preview
+
+### Main Dashboard
+![CloudWatcher Dashboard](Screenshots/Dashboard.png)
+
+### Algorithm Comparison
+![Algorithm Comparison](Screenshots/Alogorithm%20Comparision.png)
+
+### AI-Assisted Investigation
+![Investigation Report](Screenshots/Investigation%20Report.png)
+
+**Live Demo:** https://cloudwatcher-ai.streamlit.app/
+
+**Source Code:** https://github.com/k1395203-max/CloudWatcher
+
