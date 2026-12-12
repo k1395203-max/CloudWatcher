@@ -1,169 +1,194 @@
+
 # CloudWatcher
-### AI-Powered Cloud Monitoring and Anomaly Detection
+### AI-Assisted Cloud Monitoring and Anomaly Detection
 
-CloudWatcher is a student mini-project that demonstrates a cloud-monitoring and incident-investigation workflow. It analyses CPU-utilisation metrics, identifies unusual patterns using machine-learning methods, and generates investigation guidance through a dashboard.
-
-> **Important:** The current version uses **Moto to simulate AWS CloudWatch locally**. It does not connect to a live AWS account, create EC2 instances, or monitor real cloud infrastructure.
+CloudWatcher is a Python-based monitoring prototype that demonstrates CPU metric analysis, anomaly detection, algorithm comparison and AI-assisted investigation through an interactive Streamlit dashboard.
 
 ## Features
 
-- **Two data sources:** a labelled demo dataset and locally simulated CloudWatch metrics.
-- **CloudWatch-style workflow:** sends metric data with Boto3 `PutMetricData` and retrieves it with `GetMetricStatistics` through Moto.
-- **Anomaly detection:** Threshold-based detection, Z-score, and Isolation Forest.
-- **Evaluation:** Precision, Recall, F1-score, and evaluation details for labelled test data.
-- **AI-assisted investigation:** Gemini API explanations when available, with a built-in evidence-based fallback.
-- **Dashboard:** CPU metrics, time-series visualisation, anomaly indicators, investigation guidance, and metric table.
-- **CSV export:** download the analysed metric data.
+- Demo CPU telemetry and simulated AWS CloudWatch data using Moto.
+- Threshold, Z-score and Isolation Forest anomaly detection.
+- Precision, Recall and F1-score comparison.
+- Interactive Plotly visualizations.
+- Optional Gemini-powered investigation explanations.
+- Built-in evidence-based explanation fallback.
+- CSV export of analysed metrics.
+- Docker and Docker Compose containerization.
+- Automated testing and security checks using GitHub Actions.
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Language | Python |
+| Dashboard | Streamlit |
+| Data processing | Pandas, NumPy |
+| Visualization | Plotly |
+| Machine Learning | Scikit-learn |
+| Cloud SDK | Boto3 |
+| Cloud simulation | Moto |
+| AI integration | Google Gemini API |
+| Testing | Pytest |
+| Security | Bandit, pip-audit, Gitleaks |
+| Containerization | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
+| Hosting | Streamlit Community Cloud |
 
 ## Architecture
 
 ```text
-Demo CPU data
-     |
-     +-----------------------------+
-     |                             |
-     v                             v
-Demo dataset                Moto CloudWatch simulator
-                                   ^
-                                   | Boto3
-                                   |
-                            PutMetricData /
-                         GetMetricStatistics
-     |                             |
-     +--------------+--------------+
-                    |
-                    v
-             CPU metric readings
-                    |
-                    v
-          Anomaly detection methods
-       Threshold | Z-score | Isolation Forest
-                    |
-                    v
-       Evaluation on labelled demo data
-          Precision | Recall | F1-score
-                    |
-                    v
-          Investigation explanation
-        Gemini API or built-in fallback
-                    |
-                    v
-             Streamlit dashboard
-          Charts | Findings | CSV export
+Demo Dataset / Moto CloudWatch
+              |
+         Boto3 Interface
+              |
+       Data Processing
+        Pandas / NumPy
+              |
+      Anomaly Detection
+   Threshold / Z-score /
+      Isolation Forest
+              |
+       Evaluation
+      Precision / Recall
+          / F1
+              |
+      Explanation Engine
+       Gemini / Fallback
+              |
+       Streamlit Dashboard
+          Plotly Charts
+              |
+          CSV Export
 ```
 
-## Technology stack
+## Run Locally
 
-| Component | Technology |
-|---|---|
-| Programming language | Python |
-| Dashboard | Streamlit |
-| Data processing | pandas, NumPy |
-| Visualisation | Plotly |
-| Machine learning | scikit-learn |
-| AWS API interaction | Boto3 |
-| Local AWS service simulation | Moto (CloudWatch) |
-| AI explanation | Google Gemini API (optional) |
+1. Clone the repository:
 
-## Run locally
+```bash
+git clone https://github.com/k1395203-max/CloudWatcher.git
+cd CloudWatcher
+```
 
-### 1. Requirements
+2. Create and activate a virtual environment:
 
-- Python 3.10 or later
-- Git (optional)
-- A Gemini API key only if you want to use Gemini explanations
-
-No AWS account, EC2 instance, AWS access key, or AWS payment method is needed for the Moto simulation.
-
-### 2. Create and activate a virtual environment
-
-**Windows PowerShell**
-
-```powershell
+```bash
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+Windows PowerShell:
 
 ```powershell
-python -m pip install -r requirements.txt
+.venv\Scripts\Activate.ps1
 ```
 
-### 4. Configure Gemini (optional)
+3. Install dependencies:
 
-Create `.streamlit/secrets.toml`:
-
-```toml
-GEMINI_API_KEY = "your_api_key_here"
+```bash
+pip install -r requirements.txt
 ```
 
-Keep this file private. Do not commit it to GitHub. The built-in explanation fallback can be used when Gemini is not configured or temporarily unavailable.
+4. Start the application:
 
-### 5. Start the dashboard
-
-```powershell
+```bash
 python -m streamlit run app.py
 ```
 
-Open the local URL shown in the terminal, usually `http://localhost:8501`.
+Open `http://localhost:8501`.
 
-## How to use
+## Gemini Configuration
 
-1. Open the dashboard.
-2. Choose **Demo dataset** or **Simulated AWS CloudWatch (Moto)**.
-3. If using Moto, click **Load simulated CloudWatch metrics**.
-4. Select Threshold, Z-score, or Isolation Forest.
-5. Review the CPU chart, flagged readings, and evaluation metrics where labelled data is available.
-6. Generate or review the investigation explanation.
-7. Expand the metric table and download the CSV if required.
+Create a `.env` file in the project root:
 
-## Understanding the results
+```env
+GEMINI_API_KEY=your_api_key
+```
 
-- **Precision:** Of the readings flagged by the detector, the proportion that were labelled anomalies.
-- **Recall:** Of the labelled anomalies, the proportion detected by the detector.
-- **F1-score:** The harmonic mean of precision and recall.
-- **Flagged reading:** A point that the selected detector considers unusual. It is an investigation lead, not proof of a failure.
+Keep this file private and never commit it to GitHub.
 
-Evaluation scores apply to the controlled, labelled demo data. They should not be interpreted as real-world production performance.
+Gemini is optional. The built-in explanation engine remains available without an API key.
 
-## Limitations
+## Run with Docker
 
-- Moto simulates CloudWatch API behaviour locally; it is not live AWS monitoring.
-- The application currently analyses CPU-utilisation sample data, not a complete set of production infrastructure metrics.
-- CPU anomalies alone cannot establish root cause. Logs, application traces, memory, network, and disk metrics would be needed for deeper diagnosis.
-- Gemini explanations depend on API availability and quota. The built-in fallback is available when Gemini cannot respond.
-- The current application is a prototype intended for learning and demonstration, not production incident response.
+Build and start:
 
-## Future enhancements
+```bash
+docker compose up -d --build
+```
 
-- Add additional metrics such as memory, disk I/O, and network traffic.
-- Support real AWS CloudWatch through an explicitly configured AWS account in a future version.
-- Add configurable alert rules and time windows.
-- Store historical investigations and compare incidents.
-- Add authentication and role-based access before wider deployment.
-- Improve model evaluation with larger, independently labelled datasets.
+Check container health:
 
-## Project status
+```bash
+docker compose ps
+```
 
-**Mini-project MVP:** local dashboard with Moto-based CloudWatch simulation, anomaly detection, evaluation, investigation guidance, and CSV export.
+View logs:
 
-## Security
+```bash
+docker compose logs --tail 40
+```
 
-Never commit API keys, `.streamlit/secrets.toml`, `.env` files, or local virtual environments. Use the hosting provider's secret-management feature if the application is deployed.
+Monitor resource usage:
 
-## Dashboard Preview
+```bash
+docker stats
+```
 
-### Main Dashboard
-![CloudWatcher Dashboard](Screenshots/Dashboard.png)
+Stop the application:
 
-### Algorithm Comparison
-![Algorithm Comparison](Screenshots/Alogorithm%20Comparision.png)
+```bash
+docker compose down
+```
 
-### AI-Assisted Investigation
-![Investigation Report](Screenshots/Investigation%20Report.png)
+## Testing
 
-**Live Demo:** https://cloudwatcher-ai.streamlit.app/
+Run automated tests:
 
-**Source Code:** https://github.com/k1395203-max/CloudWatcher
+```bash
+python -m pytest tests/ -v
+```
 
+## Security Checks
+
+Run Bandit:
+
+```bash
+python -m bandit -r app.py
+```
+
+Audit dependencies:
+
+```bash
+python -m pip_audit -r requirements.txt
+```
+
+Scan Git history for secrets using Gitleaks:
+
+```bash
+gitleaks git .
+```
+
+GitHub Actions automatically runs the configured tests and security checks on pushes and pull requests to `main`.
+
+## Deployment
+
+The application is deployed through Streamlit Community Cloud and its source code is maintained on GitHub.
+
+Docker provides a separate local containerized deployment workflow.
+
+## Important Limitation
+
+The CloudWatch integration uses Moto to simulate AWS CloudWatch locally. This project does not connect to live AWS infrastructure or monitor real EC2 instances.
+
+The anomaly explanations provide investigation guidance and do not establish the actual root cause.
+
+## Future Enhancements
+
+- Live AWS CloudWatch integration.
+- Additional infrastructure metrics.
+- Historical monitoring and alerting.
+- Expanded anomaly detection and evaluation.
+
+## Repository
+
+GitHub: https://github.com/k1395203-max/CloudWatcher
